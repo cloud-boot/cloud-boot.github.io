@@ -199,6 +199,7 @@
   <div class="grid">
     <div class="card"><h4>cloud-boot</h4><p>The top-level CLI. <code>cloud-boot iso</code> assembles a multi-arch hybrid ISO from per-arch UKIs.</p></div>
     <div class="card"><h4>loader/</h4><p>Pure-UEFI, pure-Go bootloader. The production target on Apple VZ.</p></div>
+    <div class="card"><h4>tamago-uefi v0.2.0</h4><p>arm64 boots at EL1 on 2 measured targets (hvf, TCG), runtime RNG seeded from the firmware. <a href="https://cloud-boot.github.io/docs/main/architecture/tamago-uefi-arm64/">Docs</a></p></div>
     <div class="card"><h4>uki/</h4><p>UKI assembler + the menu-then-reboot init that runs as PID 1 inside the staged UKI.</p></div>
     <div class="card"><h4>peln</h4><p>{{ if not (and $.Site.Params.mantra $.Site.Params.mantra.goarch) }}Pure-Go COFF/PE linker covering amd64 / arm64 / riscv64 / loongarch64.{{ end }} Replaces <code>lld-link</code> for the last two.</p></div>
     <div class="card"><h4>tinygo-riscv64-uefi / tinygo-loongarch64-uefi</h4><p>TinyGo runtime shims that produce baremetal UEFI binaries for the two emerging architectures.</p></div>
