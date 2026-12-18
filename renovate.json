@@ -1,4 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>cloud-boot/.github"]
+  "extends": ["github>cloud-boot/.github"],
+  "customManagers": [
+    {
+      "description": [
+        "The deploy installs Hugo from HUGO_VERSION in hugo.yml, which no built-in manager reads, while landingkit-check.yml pins the same Hugo through peaceiris/actions-hugo, which one does. Unread, a bump moved the check alone and the deploy stayed behind (0.135.0 deployed while 0.170.1 was checked). Read here under the same name, hugo, both pins fall in the same group and move in one pull request."
+      ],
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/hugo\\.yml$/"],
+      "matchStrings": ["HUGO_VERSION: (?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "hugo",
+      "packageNameTemplate": "gohugoio/hugo",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.*)$"
+    }
+  ]
 }
