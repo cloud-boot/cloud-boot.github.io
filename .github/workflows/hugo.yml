@@ -32,8 +32,10 @@ permissions:
 env:
   # Pin Hugo so site builds don't break when a new release ships
   # incompatible template changes. Bump deliberately, not by
-  # surprise.
-  HUGO_VERSION: 0.135.0
+  # surprise. Keep it equal to landingkit-check.yml's hugo-version, so
+  # the version CI checks is the version that deploys.
+  # layouts/partials/mesh.html needs >= 0.156.0 (hugo.Data).
+  HUGO_VERSION: 0.170.1
 
 jobs:
   build:

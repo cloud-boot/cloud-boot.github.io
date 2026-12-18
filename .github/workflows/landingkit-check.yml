@@ -28,7 +28,9 @@ jobs:
         with:
           hugo-version: "0.170.1"
           extended: true
-      - run: hugo --minify --destination ./public
+      # --panicOnWarning: a deprecation (.Site.Data was one) fails here,
+      # before the Hugo that removes it breaks the deploy.
+      - run: hugo --minify --panicOnWarning --destination ./public
       - name: Check
         env:
           GOWORK: "off"
