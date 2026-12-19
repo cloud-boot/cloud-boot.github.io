@@ -1,11 +1,14 @@
 <div class="term">
       <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">zsh</span></div>
-<pre>{{ with .Site.Params.repos }}{{ range first 6 . }}{{ with or .pkg (strings.TrimPrefix "https://" (.url | default "")) (printf "github.com/cloud-boot/%s" .name) }}<span class="c-cmd">$ go get</span> {{ . }}@latest
-{{ end }}{{ end }}{{ else }}<span class="c-cmd">$ go get</span> github.com/cloud-boot/init@latest
-<span class="c-cmd">$ go get</span> github.com/cloud-boot/iso@latest
-<span class="c-cmd">$ go get</span> github.com/cloud-boot/kernel@latest
-<span class="c-cmd">$ go get</span> github.com/cloud-boot/loader@latest
-<span class="c-cmd">$ go get</span> github.com/cloud-boot/snp@latest
+<pre><span class="c-com"># one hybrid ISO, one loader per architecture
+#   BOOTX64.EFI          amd64
+#   BOOTAA64.EFI         arm64
+#   BOOTRISCV64.EFI      riscv64
+#   BOOTLOONGARCH64.EFI  loongarch64
+
+# the TamaGo loader, as a Go module</span>
 <span class="c-cmd">$ go get</span> github.com/cloud-boot/tamago-uefi@latest
-{{ end }}</pre>
+
+<span class="c-com"># the first-boot agent for OpenBSD</span>
+<span class="c-cmd">$ go install</span> github.com/cloud-boot/guest-init/cmd/guest-init@v0.1.0</pre>
     </div>
