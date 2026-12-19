@@ -84,7 +84,7 @@
       <div class="card"><h3><a href="https://github.com/go-coff/peln">peln</a></h3><p>A pure-Go COFF/PE linker for all four architectures. It replaces <code>lld-link</code> for riscv64 and loongarch64.</p></div>
       <div class="card"><h3>TinyGo UEFI shims</h3><p><code>tinygo-riscv64-uefi</code> and <code>tinygo-loongarch64-uefi</code>: the runtime pieces that produce bare-metal UEFI binaries for the two emerging architectures.</p></div>
       <div class="card"><h3><a href="https://github.com/go-bootloaders">go-bootloaders</a></h3><p><code>grub</code> and <code>systemd-boot</code>: configuration parsers the menu init uses to list the systems on an existing ESP.</p></div>
-      <div class="card"><h3><a href="https://github.com/go-filesystems">go-filesystems</a></h3><p>Pure-Go drivers: ext4, xfs, btrfs, zfs and apfs read-only, ufs read/write, so the init mounts the target's root without kernel modules.</p></div>
+      <div class="card"><h3><a href="https://github.com/go-filesystems">go-filesystems</a></h3><p>Pure-Go drivers. The init reads the target's root through ext4, xfs, btrfs and zfs, without kernel modules; the TamaGo loader builds its disk images with ufs.</p></div>
       <div class="card"><h3><a href="https://github.com/go-fde">go-fde</a> and <a href="https://github.com/go-crypto">go-crypto</a></h3><p>Full-disk encryption (LUKS, APFS) and the cryptographic primitives behind it, also in pure Go.</p></div>
     </div>
   </div></section>
