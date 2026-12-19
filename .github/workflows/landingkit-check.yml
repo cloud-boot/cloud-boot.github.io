@@ -26,7 +26,7 @@ jobs:
           cache: false
       - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.170.1"
+          hugo-version: "0.172.4"
           extended: true
       # --panicOnWarning: a deprecation (.Site.Data was one) fails here,
       # before the Hugo that removes it breaks the deploy.
