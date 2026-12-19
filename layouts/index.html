@@ -43,8 +43,8 @@
     <h2>Three paths, <i>one outcome</i>.</h2>
     <div class="grid">
       <div class="card"><div class="ico">🐧</div><h3>UKI + init + kexec</h3><p>The production target on Linux hosts (QEMU/OVMF, OpenStack). It boots a UKI, whose init reaches the stock kernel through kexec. Predictable, fast, and flexible about the kernel version.</p></div>
-      <div class="card"><div class="ico">🔁</div><h3>UKI menu, then reboot</h3><p>A UKI menu runs as PID 1, fetches the target plan over OCI, stages a <code>Boot####</code> entry and <code>BootOrder</code>, then calls <code>reboot(2)</code>. Works under VZ, OpenStack and bare metal.</p></div>
-      <div class="card"><div class="ico">🍎</div><h3>Pure-UEFI loader</h3><p>Apple Virtualization.framework cannot kexec, so this loader stays in UEFI all the way through. Pure Go, through TinyGo and the <code>peln</code> linker, on several architectures.</p></div>
+      <div class="card"><div class="ico">🔁</div><h3>UKI menu, then reboot</h3><p>A UKI menu runs as PID 1, fetches the target plan over OCI, stages a <code>Boot####</code> entry and <code>BootOrder</code>, then calls <code>reboot(2)</code>. The production target on Apple Virtualization.framework, which cannot kexec; it also works on KVM, OpenStack and bare metal.</p></div>
+      <div class="card"><div class="ico">🔬</div><h3>Pure-UEFI loader</h3><p>It stays in UEFI all the way through: pure Go, through TinyGo and the <code>peln</code> linker, on several architectures. A diagnostic surface, useful on QEMU/OVMF and EDK2 hardware; it has no network under Apple VZ.</p></div>
     </div>
   </div></section>
 
@@ -53,8 +53,8 @@
     <h2>From a UKI toolchain <i>to any operating system</i>.</h2>
     <div class="grid">
       <div class="card"><h3>Phase 1 <small>UKI toolchain</small></h3><p>The toolchain and the three boot paths above.</p></div>
-      <div class="card"><h3>Phase 2 <small>bare-metal loader</small></h3><p>A TamaGo UEFI loader that drives the network card, fetches the kernel from an OCI registry over HTTPS, verifies its cosign signature and starts it, all inside Boot Services. From a fresh DHCP lease to Debian 13 userspace: amd64 16.1 s, arm64 17.1 s, loong64 17.1 s, riscv64 18.1 s.</p></div>
-      <div class="card"><h3>Phase 3 <small>in progress</small></h3><p>The same loader publishes an in-memory disk image to the firmware and starts the target system's own first-stage loader. OpenBSD reaches its <code>boot&gt;</code> prompt on amd64. FreeBSD runs out of memory while loading its kernel. NetBSD and Windows are scaffolded only.</p></div>
+      <div class="card"><h3>Phase 2 <small>bare-metal loader</small></h3><p>A TamaGo UEFI loader that drives the network card, fetches the kernel from an OCI registry over HTTPS, verifies its cosign signature and starts it, all inside Boot Services. From a fresh DHCP lease to Debian 13 userspace: amd64 16.1 s, arm64 17.1 s, loongarch64 17.1 s, riscv64 18.1 s.</p></div>
+      <div class="card"><h3>Phase 3 <small>in progress</small></h3><p>The same TamaGo loader publishes an in-memory disk image to the firmware and starts the target system's own first-stage loader. On amd64, OpenBSD's <code>bsd.rd</code> boots to its installer and FreeBSD runs out of memory while loading its kernel. NetBSD and Windows are scaffolded only.</p></div>
     </div>
   </div></section>
 
@@ -66,8 +66,8 @@
       <div class="card"><h3>arm64</h3><p>Apple VZ (Apple silicon) · KVM/QEMU/OVMF · OpenStack · Raspberry Pi</p></div>
       <div class="card"><h3>riscv64</h3><p>QEMU · early hardware (VisionFive 2)</p></div>
       <div class="card"><h3>loongarch64</h3><p>QEMU · early hardware (3A6000)</p></div>
-      <div class="card"><h3>Linux and BSD</h3><p>Six Linux families verified: Ubuntu, Debian, Rocky, Fedora, Alpine, SUSE. Three BSDs through <code>LoadImage(DevicePath)</code>: FreeBSD 14.3, NetBSD 10.0, OpenBSD 7.6.</p></div>
-      <div class="card"><h3>Windows</h3><p>Booted through a <code>LoadImage(DevicePath)</code> handoff to <code>bootmgfw.efi</code>. Only the stub is redistributed, under MIT; operators bring their own licence.</p></div>
+      <div class="card"><h3>Linux and BSD</h3><p>Six Linux families verified: Debian, Ubuntu, Fedora, AlmaLinux, openSUSE, Alpine. With the TinyGo loader on arm64 under QEMU, FreeBSD 14.3 and NetBSD 10.0 reach the login prompt; OpenBSD is written but not yet tested end to end there.</p></div>
+      <div class="card"><h3>Windows</h3><p>Not booting yet: the handoff to <code>bootmgfw.efi</code> is written, the end-to-end boot is pending. Only a <a href="https://github.com/cloud-boot/windows-image">test stub</a> is redistributed, under BSD-3-Clause; operators bring their own Windows licence.</p></div>
     </div>
   </div></section>
 
@@ -75,17 +75,17 @@
     <span class="eyebrow">Components</span>
     <h2>The toolchain, <i>piece by piece</i>.</h2>
     <div class="grid">
-      <div class="card"><h3>cloud-boot</h3><p>The top-level command. <code>cloud-boot iso</code> assembles a hybrid ISO from one UKI per architecture.</p></div>
-      <div class="card"><h3>loader</h3><p>The pure-UEFI, pure-Go bootloader. The production target on Apple VZ.</p></div>
-      <div class="card"><h3>uki</h3><p>The UKI assembler, and the menu init that runs as PID 1 inside the staged UKI.</p></div>
+      <div class="card"><h3><a href="https://github.com/cloud-boot/uki">cloud-boot</a></h3><p>The top-level command. <code>cloud-boot iso</code> assembles a hybrid ISO from one UKI per architecture.</p></div>
+      <div class="card"><h3><a href="https://github.com/cloud-boot/loader">loader</a></h3><p>The pure-UEFI bootloader, in Go built with TinyGo. A diagnostic surface on QEMU/OVMF and EDK2 hardware.</p></div>
+      <div class="card"><h3><a href="https://github.com/cloud-boot/uki">uki</a></h3><p>The UKI assembler, and the menu init that runs as PID 1 inside the staged UKI.</p></div>
       <div class="card"><h3>tamago-uefi <small>v0.3.0</small></h3><p>OpenBSD/amd64 <code>bsd.rd</code> boots to the installer under QEMU+OVMF in CI. Not yet proven: the in-UEFI fetch chain, and GENERIC to multi-user. <a href="https://cloud-boot.github.io/docs/main/architecture/tamago-uefi/#openbsd-autoboot-v0-3-0">Docs</a></p></div>
       <div class="card"><h3>tamago-uefi on arm64 <small>v0.2.1</small></h3><p>Boots at EL1 on 2 measured targets (hvf, TCG), runtime RNG seeded from the firmware. <a href="https://cloud-boot.github.io/docs/main/architecture/tamago-uefi-arm64/">Docs</a></p></div>
       <div class="card"><h3>guest-init <small>v0.1.0</small></h3><p>Pure-Go first-boot agent (cloud-init for OpenBSD on OpenStack): config drive and metadata service, host keys, <code>authorized_keys</code>, and an HCL2 <code>#guest-init</code> user-data document. <a href="https://github.com/cloud-boot/guest-init/releases/tag/v0.1.0">v0.1.0</a> · <a href="https://cloud-boot.github.io/docs/main/guest-init/">Docs</a></p></div>
-      <div class="card"><h3>peln</h3><p>A pure-Go COFF/PE linker for all four architectures. It replaces <code>lld-link</code> for riscv64 and loongarch64.</p></div>
+      <div class="card"><h3><a href="https://github.com/go-coff/peln">peln</a></h3><p>A pure-Go COFF/PE linker for all four architectures. It replaces <code>lld-link</code> for riscv64 and loongarch64.</p></div>
       <div class="card"><h3>TinyGo UEFI shims</h3><p><code>tinygo-riscv64-uefi</code> and <code>tinygo-loongarch64-uefi</code>: the runtime pieces that produce bare-metal UEFI binaries for the two emerging architectures.</p></div>
-      <div class="card"><h3>go-bootloaders</h3><p><code>grub</code> and <code>systemd-boot</code>: configuration parsers the menu init uses to list the systems on an existing ESP.</p></div>
-      <div class="card"><h3>go-filesystems</h3><p>Pure-Go read-only drivers for ext4, xfs, btrfs, zfs and apfs, so the init mounts the target's root without kernel modules.</p></div>
-      <div class="card"><h3>go-fde and go-crypto</h3><p>Full-disk encryption (LUKS, APFS) and the cryptographic primitives behind it, also in pure Go.</p></div>
+      <div class="card"><h3><a href="https://github.com/go-bootloaders">go-bootloaders</a></h3><p><code>grub</code> and <code>systemd-boot</code>: configuration parsers the menu init uses to list the systems on an existing ESP.</p></div>
+      <div class="card"><h3><a href="https://github.com/go-filesystems">go-filesystems</a></h3><p>Pure-Go drivers: ext4, xfs, btrfs, zfs and apfs read-only, ufs read/write, so the init mounts the target's root without kernel modules.</p></div>
+      <div class="card"><h3><a href="https://github.com/go-fde">go-fde</a> and <a href="https://github.com/go-crypto">go-crypto</a></h3><p>Full-disk encryption (LUKS, APFS) and the cryptographic primitives behind it, also in pure Go.</p></div>
     </div>
   </div></section>
 

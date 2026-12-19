@@ -11,7 +11,7 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap']
     path = "github.com/go-fleettools/landingkit"
 
 [params]
-  description = "cloud-boot is a UKI toolchain, a TinyGo UEFI loader, and a pure-Go TamaGo bare-metal UEFI loader that boots unmodified Linux, FreeBSD, NetBSD, OpenBSD cloud images (and Windows via DevicePath handoff) on KVM/QEMU, Apple Virtualization.framework, and OpenStack — across amd64, arm64, riscv64, and loongarch64."
+  description = "cloud-boot boots unmodified Linux cloud images on KVM/QEMU, Apple Virtualization.framework and OpenStack. It is made of a UKI toolchain and two pure-Go UEFI loaders, and covers amd64, arm64, riscv64 and loongarch64. BSD support is in progress; Windows does not boot yet."
 
 # The hero's buttons. The kit's cta.html renders them in its own order, and
 # `landingkit check` in CI fails a row written by hand.
