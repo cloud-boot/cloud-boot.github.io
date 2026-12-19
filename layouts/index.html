@@ -3,225 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Site.Title }} — a modern Go-native cloud platform</title>
+<title>{{ .Site.Title }} — boot unmodified cloud images on any UEFI hypervisor</title>
 <meta name="description" content="{{ .Site.Params.description }}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 {{ partial "styles.html" . }}
-{{/* The template's own rules for what <main> holds, kept for it alone (class legacy),
-     its colours read from the kit's tokens. Written by landingmigrate. */}}
-<style>
-.legacy{--fg:var(--ink);--bg-2:#e6edff;--muted:var(--slate);--accent-2:#60a5fa;--accent-3:#93c5fd;--code-bg:#e1eaff;--border:var(--line);--thread:#2563eb;--mesh-edge:rgba(37, 99, 235, 0.32);--mesh-edge-hi:rgba(37, 99, 235, 0.85);--mesh-cp-fill:#1d4ed8;--mesh-cp-halo:rgba(29, 78, 216, 0.30);--mesh-agent-fill:#60a5fa;--mesh-agent-halo:rgba(96, 165, 250, 0.22);--mesh-arch-fill:#2563eb;--mesh-arch-halo:rgba(37, 99, 235, 0.30);--mesh-distro-fill:#60a5fa;--mesh-distro-halo:rgba(96, 165, 250, 0.22);--mesh-hub-fill:#1d4ed8;--mesh-hub-halo:rgba(29, 78, 216, 0.36);--mesh-microvm-fill:#38bdf8;--mesh-microvm-halo:rgba(56, 189, 248, 0.45);--mesh-edge-mesh:rgba(56, 189, 248, 0.75);--mesh-infra-fill:#818cf8;--mesh-infra-halo:rgba(129, 140, 248, 0.45);--mesh-infra-label:rgba(67, 56, 202, 0.95);--mesh-label-fg:#1e3a8a;--mesh-container-dc-fill:rgba(37, 99, 235, 0.06);--mesh-container-dc-stroke:rgba(37, 99, 235, 0.55);--mesh-container-rack-fill:rgba(37, 99, 235, 0.14);--mesh-container-rack-stroke:rgba(37, 99, 235, 0.45);--mesh-container-label-fg:rgba(30, 58, 138, 0.85);--hero-gradient-1:rgba(96, 165, 250, 0.25);--hero-gradient-2:rgba(37, 99, 235, 0.18)}
-.legacy .mesh{position: relative;
-  margin: 2rem 0 1rem;
-  padding: 1rem 0 0.5rem;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, transparent 0%, var(--bg-2) 60%, transparent 100%);}
-.legacy .mesh svg{display: block;
-  width: 100%;
-  height: auto;}
-.legacy .mesh-caption{margin: 0.5rem 0 0;
-  font-size: 0.82rem;
-  color: var(--muted);
-  text-align: center;
-  letter-spacing: 0.02em;}
-.legacy .mesh-caption strong{color: var(--accent);}
-.legacy .mesh .edge{stroke: var(--mesh-edge);    stroke-width: 1.4; fill: none; stroke-linecap: round;}
-.legacy .mesh .edge.hi{stroke: var(--mesh-edge-hi); stroke-width: 2.2;}
-.legacy .mesh .label{fill: var(--mesh-label-fg); font: 600 13px ui-sans-serif, system-ui, sans-serif; text-anchor: middle; letter-spacing: 0.04em;}
-.legacy .mesh .container-dc{fill:   var(--mesh-container-dc-fill);
-  stroke: var(--mesh-container-dc-stroke);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 6;}
-.legacy .mesh .container-rack{fill:   var(--mesh-container-rack-fill);
-  stroke: var(--mesh-container-rack-stroke);
-  stroke-width: 1;}
-.legacy .mesh .container-label{fill: var(--mesh-container-label-fg);
-  font: 700 14px ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;}
-.legacy .mesh .container-label-rack{font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.10em;}
-.legacy .mesh .kind-cp .halo{fill: var(--mesh-cp-halo);     animation: nodepulse 2.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box;}
-.legacy .mesh .kind-cp .core{fill: var(--mesh-cp-fill);}
-.legacy .mesh .kind-agent .halo{fill: var(--mesh-agent-halo);  animation: nodepulse 3.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box;}
-.legacy .mesh .kind-agent .core{fill: var(--mesh-agent-fill);}
-.legacy .mesh .kind-arch .halo{fill: var(--mesh-arch-halo);   animation: nodepulse 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box;}
-.legacy .mesh .kind-arch .core{fill: var(--mesh-arch-fill);}
-.legacy .mesh .kind-distro .halo{fill: var(--mesh-distro-halo); animation: nodepulse 4s   ease-in-out infinite; transform-origin: center; transform-box: fill-box;}
-.legacy .mesh .kind-distro .core{fill: var(--mesh-distro-fill);}
-.legacy .mesh .kind-hub .halo{fill: var(--mesh-hub-halo);    animation: nodepulse 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box;}
-.legacy .mesh .kind-hub .core{fill: var(--mesh-hub-fill);}
-.legacy .mesh .kind-microvm .halo{fill: var(--mesh-microvm-halo); animation: nodepulse 2.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box;}
-.legacy .mesh .kind-microvm .core{fill: var(--mesh-microvm-fill);}
-.legacy .mesh .kind-infra .halo{fill: var(--mesh-infra-halo); animation: nodepulse 2.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box;}
-.legacy .mesh .kind-infra .core{fill: var(--mesh-infra-fill);}
-.legacy .mesh .kind-infra .label{fill: var(--mesh-infra-label);
-  font: 600 9px ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: 0.04em;
-  text-transform: none;}
-.legacy .mesh .plane-label{fill: var(--mesh-container-label-fg);
-  font: 700 12px ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: 0.20em;
-  text-transform: uppercase;
-  text-anchor: middle;}
-.legacy .mesh .edge.kind-mesh{stroke: var(--mesh-edge-mesh);
-  stroke-width: 1.6;
-  stroke-dasharray: 3 5;}
-.legacy .mesh .edge.hi.kind-mesh{stroke: var(--mesh-edge-hi);
-  stroke-width: 2.4;
-  stroke-dasharray: 4 4;}
-@keyframes nodepulse{
-  .legacy 0%,.legacy 100%{transform: scale(1);   opacity: 0.85;}
-  .legacy 50%{transform: scale(1.45); opacity: 0.25;}
-}
-@media (prefers-reduced-motion: reduce){
-  .legacy .mesh .halo{animation: none;}
-  .legacy .mesh animateMotion{display: none;}
-}
-.legacy h2{margin-top: 3rem;
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.4rem;}
-.legacy h3{font-size: 1.05rem; margin-top: 1.5rem;}
-.legacy code{font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-  background: var(--code-bg);
-  padding: 0.1em 0.35em;
-  border-radius: 3px;
-  font-size: 0.9em;}
-.legacy pre{background: var(--code-bg);
-  padding: 1rem 1.25rem;
-  border-radius: 6px;
-  overflow-x: auto;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  border: 1px solid var(--border);}
-.legacy pre code{background: none; padding: 0; font-size: 1em;}
-.legacy ul.features{padding-left: 1.2rem;}
-.legacy ul.features li{margin-bottom: 0.5rem;}
-.legacy .grid{display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0;}
-.legacy .card{border: 1px solid var(--border);
-  padding: 1rem 1.2rem;
-  border-radius: 8px;
-  background: var(--bg);
-  transition: border-color 0.18s, transform 0.18s;}
-.legacy .card:hover{border-color: var(--accent); transform: translateY(-1px);}
-.legacy .card h4{margin: 0 0 0.3rem; font-size: 0.95rem; font-weight: 600;}
-.legacy .card p{margin: 0; font-size: 0.88rem; color: var(--muted);}
-.legacy .status{display: inline-block;
-  padding: 0.15rem 0.6rem;
-  background: var(--thread);
-  color: #fff;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-left: 0.5rem;
-  vertical-align: middle;}
-</style>
 </head>
 <body class="lm">
   <header class="nav"><div class="wrap">
     <a class="brand" href="/"><img class="glyph" src="/favicon.svg" width="32" height="32" alt="cloud-boot logo"> {{ .Site.Title }}</a>
+    <nav><a href="#why">Why</a><a href="#paths">Boot paths</a><a href="#phases">Phases</a><a href="#matrix">Platforms</a><a href="#components">Components</a></nav>
     {{ partial "theme-toggle.html" . }}
   </div></header>
   {{ partial "fork-ribbon.html" "https://github.com/cloud-boot" }}
 
   <div class="hero"><div class="wrap">
     <div>
-      <h1 class="head"><span class="accent">{{ .Site.Params.heroAccent }}</span>
-    {{- with .Site.Params.statusBadge }}<span class="status">{{ . }}</span>{{ end -}}</h1>
-      <div class="legacy">{{ with .Site.Params.heroTagline }}<p class="tag">{{ . }}</p>{{ end }}
-  <div class="intro">
-    {{ range .Site.Params.heroIntro }}<p>{{ . | safeHTML }}</p>{{ end }}
-  </div>
-
-  {{ partial "mesh.html" . }}</div>
+      <h1 class="head">One ISO,<br><span class="accent">unmodified cloud images.</span></h1>
+      <p class="sub"><b>cloud-boot boots an unmodified cloud image on any UEFI hypervisor</b>: KVM/QEMU, Apple Virtualization.framework, OpenStack. One hybrid ISO carries a loader for each of four architectures, and each CPU's firmware reads only its own.</p>
+      {{/* The row is the kit's: [[params.cta]] in hugo.toml, rendered in the kit's order. */}}
+      {{ partial "cta.html" . }}
+      <div class="trust"><span><b>4</b> architectures</span><span><b>16–18 s</b> to Debian 13</span><span><b>3</b> boot paths</span></div>
     </div>
     {{ partial "hero-carousel.html" . }}
   </div></div>
 
-  {{ with .Site.Params.repos }}<div class="strip"><div class="wrap">
-    <span class="lead-line">One organisation, <b>{{ len . }}</b> repositories</span>
-    <div class="mods">{{ range . }}<a href="#repos">{{ .name }}</a>{{ end }}</div>
-  </div></div>{{ end }}
+  <div class="strip"><div class="wrap">
+    <span class="lead-line">Three boot paths, <b>the same stock userspace</b></span>
+    <div class="mods"><a href="#paths">UKI + kexec</a><a href="#paths">UKI menu, then reboot</a><a href="#paths">pure-UEFI loader</a></div>
+  </div></div>
 
-  <main id="repos" class="legacy"><div class="wrap"><section id="why">
-  <h2>Why cloud-boot</h2>
-  <p>
-    Cloud images are built once, by the distro vendor, signed by the distro vendor, and meant to boot
-    unmodified on any hypervisor. The reality is that each hypervisor wants a slightly different boot
-    envelope — UEFI here, direct kernel there, a custom GRUB config somewhere else. <strong>cloud-boot</strong>
-    is the glue : it lets the same untouched cloud image boot under KVM/OVMF, Apple VZ, and OpenStack
-    without rebuilding the image and without trusting yet another bootloader.
-  </p>
-</section>
+  <section id="why"><div class="wrap">
+    <span class="eyebrow">Why cloud-boot</span>
+    <h2>The image stays <i>as the vendor built it</i>.</h2>
+    <p class="lead">Cloud images are built and signed once, by the distribution, and meant to boot unmodified on any hypervisor. In practice each hypervisor wants a slightly different boot envelope: UEFI here, a direct kernel there, a custom GRUB configuration somewhere else. cloud-boot is the glue: the same untouched image boots under KVM/OVMF, Apple VZ and OpenStack, with no rebuild and no other bootloader to trust.</p>
+  </div></section>
 
-<section id="paths">
-  <h2>Three paths, one outcome</h2>
-  <div class="grid">
-    <div class="card">
-      <h4>UKI + init + kexec</h4>
-      <p>Production target on Linux hosts (QEMU/OVMF, OpenStack). Boots a UKI, the init reaches the stock kernel via kexec. Predictable, fast, kernel-version-flexible.</p>
+  <section id="paths" style="padding-top:10px"><div class="wrap">
+    <span class="eyebrow">Boot paths</span>
+    <h2>Three paths, <i>one outcome</i>.</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">🐧</div><h3>UKI + init + kexec</h3><p>The production target on Linux hosts (QEMU/OVMF, OpenStack). It boots a UKI, whose init reaches the stock kernel through kexec. Predictable, fast, and flexible about the kernel version.</p></div>
+      <div class="card"><div class="ico">🔁</div><h3>UKI menu, then reboot</h3><p>A UKI menu runs as PID 1, fetches the target plan over OCI, stages a <code>Boot####</code> entry and <code>BootOrder</code>, then calls <code>reboot(2)</code>. Works under VZ, OpenStack and bare metal.</p></div>
+      <div class="card"><div class="ico">🍎</div><h3>Pure-UEFI loader</h3><p>Apple Virtualization.framework cannot kexec, so this loader stays in UEFI all the way through. Pure Go, through TinyGo and the <code>peln</code> linker, on several architectures.</p></div>
     </div>
-    <div class="card">
-      <h4>Pure-UEFI loader</h4>
-      <p>Apple Virtualization.framework can't kexec — the loader stays in UEFI all the way through. Pure-Go via TinyGo + the <code>peln</code> linker. Multi-arch.</p>
+  </div></section>
+
+  <section id="phases" style="padding-top:10px"><div class="wrap">
+    <span class="eyebrow">Phases</span>
+    <h2>From a UKI toolchain <i>to any operating system</i>.</h2>
+    <div class="grid">
+      <div class="card"><h3>Phase 1 <small>UKI toolchain</small></h3><p>The toolchain and the three boot paths above.</p></div>
+      <div class="card"><h3>Phase 2 <small>bare-metal loader</small></h3><p>A TamaGo UEFI loader that drives the network card, fetches the kernel from an OCI registry over HTTPS, verifies its cosign signature and starts it, all inside Boot Services. From a fresh DHCP lease to Debian 13 userspace: amd64 16.1 s, arm64 17.1 s, loong64 17.1 s, riscv64 18.1 s.</p></div>
+      <div class="card"><h3>Phase 3 <small>in progress</small></h3><p>The same loader publishes an in-memory disk image to the firmware and starts the target system's own first-stage loader. OpenBSD reaches its <code>boot&gt;</code> prompt on amd64. FreeBSD runs out of memory while loading its kernel. NetBSD and Windows are scaffolded only.</p></div>
     </div>
-    <div class="card">
-      <h4>UKI menu-then-reboot</h4>
-      <p>The hybrid path : a UKI menu runs as PID 1, fetches the target plan over OCI, stages a <code>Boot####</code>/<code>BootOrder</code>, then <code>reboot(2)</code>. Works under VZ + OpenStack + bare metal.</p>
+  </div></section>
+
+  <section id="matrix" style="padding-top:10px"><div class="wrap">
+    <span class="eyebrow">Platforms</span>
+    <h2>Architectures, hypervisors <i>and systems</i>.</h2>
+    <div class="grid">
+      <div class="card"><h3>x86_64</h3><p>KVM/QEMU/OVMF · OpenStack · Apple VZ (Intel Macs) · bare metal</p></div>
+      <div class="card"><h3>arm64</h3><p>Apple VZ (Apple silicon) · KVM/QEMU/OVMF · OpenStack · Raspberry Pi</p></div>
+      <div class="card"><h3>riscv64</h3><p>QEMU · early hardware (VisionFive 2)</p></div>
+      <div class="card"><h3>loongarch64</h3><p>QEMU · early hardware (3A6000)</p></div>
+      <div class="card"><h3>Linux and BSD</h3><p>Six Linux families verified: Ubuntu, Debian, Rocky, Fedora, Alpine, SUSE. Three BSDs through <code>LoadImage(DevicePath)</code>: FreeBSD 14.3, NetBSD 10.0, OpenBSD 7.6.</p></div>
+      <div class="card"><h3>Windows</h3><p>Booted through a <code>LoadImage(DevicePath)</code> handoff to <code>bootmgfw.efi</code>. Only the stub is redistributed, under MIT; operators bring their own licence.</p></div>
     </div>
-  </div>
-</section>
+  </div></section>
 
-<section id="matrix">
-  <h2>Architecture × hypervisor matrix</h2>
-  <ul class="features">
-    <li><strong>x86_64</strong> — KVM/QEMU/OVMF · OpenStack · Apple VZ (Intel Macs) · bare metal</li>
-    <li><strong>arm64</strong> — Apple VZ (Apple silicon) · KVM/QEMU/OVMF · OpenStack · Raspberry Pi</li>
-    <li><strong>riscv64</strong> — QEMU · early hardware (VisionFive 2)</li>
-    <li><strong>loongarch64</strong> — QEMU · early hardware (3A6000)</li>
-    <li><strong>Six Linux families</strong> — Ubuntu, Debian, Rocky, Fedora, Alpine, SUSE — verified.</li>
-    <li><strong>Three BSDs</strong> — FreeBSD 14.3, NetBSD 10.0, OpenBSD 7.6 (via <code>LoadImage(DevicePath)</code>).</li>
-    <li><strong>Windows</strong> — booted via <code>LoadImage(DevicePath)</code> handoff to <code>bootmgfw.efi</code>. Stub-only redistribution under MIT ; operators bring their own license.</li>
-  </ul>
-</section>
+  <section id="components" style="padding-top:10px"><div class="wrap">
+    <span class="eyebrow">Components</span>
+    <h2>The toolchain, <i>piece by piece</i>.</h2>
+    <div class="grid">
+      <div class="card"><h3>cloud-boot</h3><p>The top-level command. <code>cloud-boot iso</code> assembles a hybrid ISO from one UKI per architecture.</p></div>
+      <div class="card"><h3>loader</h3><p>The pure-UEFI, pure-Go bootloader. The production target on Apple VZ.</p></div>
+      <div class="card"><h3>uki</h3><p>The UKI assembler, and the menu init that runs as PID 1 inside the staged UKI.</p></div>
+      <div class="card"><h3>tamago-uefi <small>v0.3.0</small></h3><p>OpenBSD/amd64 <code>bsd.rd</code> boots to the installer under QEMU+OVMF in CI. Not yet proven: the in-UEFI fetch chain, and GENERIC to multi-user. <a href="https://cloud-boot.github.io/docs/main/architecture/tamago-uefi/#openbsd-autoboot-v0-3-0">Docs</a></p></div>
+      <div class="card"><h3>tamago-uefi on arm64 <small>v0.2.1</small></h3><p>Boots at EL1 on 2 measured targets (hvf, TCG), runtime RNG seeded from the firmware. <a href="https://cloud-boot.github.io/docs/main/architecture/tamago-uefi-arm64/">Docs</a></p></div>
+      <div class="card"><h3>guest-init <small>v0.1.0</small></h3><p>Pure-Go first-boot agent (cloud-init for OpenBSD on OpenStack): config drive and metadata service, host keys, <code>authorized_keys</code>, and an HCL2 <code>#guest-init</code> user-data document. <a href="https://github.com/cloud-boot/guest-init/releases/tag/v0.1.0">v0.1.0</a> · <a href="https://cloud-boot.github.io/docs/main/guest-init/">Docs</a></p></div>
+      <div class="card"><h3>peln</h3><p>A pure-Go COFF/PE linker for all four architectures. It replaces <code>lld-link</code> for riscv64 and loongarch64.</p></div>
+      <div class="card"><h3>TinyGo UEFI shims</h3><p><code>tinygo-riscv64-uefi</code> and <code>tinygo-loongarch64-uefi</code>: the runtime pieces that produce bare-metal UEFI binaries for the two emerging architectures.</p></div>
+      <div class="card"><h3>go-bootloaders</h3><p><code>grub</code> and <code>systemd-boot</code>: configuration parsers the menu init uses to list the systems on an existing ESP.</p></div>
+      <div class="card"><h3>go-filesystems</h3><p>Pure-Go read-only drivers for ext4, xfs, btrfs, zfs and apfs, so the init mounts the target's root without kernel modules.</p></div>
+      <div class="card"><h3>go-fde and go-crypto</h3><p>Full-disk encryption (LUKS, APFS) and the cryptographic primitives behind it, also in pure Go.</p></div>
+    </div>
+  </div></section>
 
-<section id="components">
-  <h2>Components</h2>
-  <div class="grid">
-    <div class="card"><h4>cloud-boot</h4><p>The top-level CLI. <code>cloud-boot iso</code> assembles a multi-arch hybrid ISO from per-arch UKIs.</p></div>
-    <div class="card"><h4>loader/</h4><p>Pure-UEFI, pure-Go bootloader. The production target on Apple VZ.</p></div>
-    <div class="card"><h4>tamago-uefi v0.2.1</h4><p>arm64 boots at EL1 on 2 measured targets (hvf, TCG), runtime RNG seeded from the firmware. <a href="https://cloud-boot.github.io/docs/main/architecture/tamago-uefi-arm64/">Docs</a></p></div>
-    <div class="card"><h4>tamago-uefi v0.3.0</h4><p>OpenBSD/amd64 <code>bsd.rd</code> boots to the installer under QEMU+OVMF in CI. Not yet proven: the in-UEFI fetch chain, and GENERIC to multi-user. <a href="https://cloud-boot.github.io/docs/main/architecture/tamago-uefi/#openbsd-autoboot-v0-3-0">Docs</a></p></div>
-    <div class="card"><h4>uki/</h4><p>UKI assembler + the menu-then-reboot init that runs as PID 1 inside the staged UKI.</p></div>
-    <div class="card"><h4>peln</h4><p>{{ if not (and $.Site.Params.mantra $.Site.Params.mantra.goarch) }}Pure-Go COFF/PE linker covering amd64 / arm64 / riscv64 / loongarch64.{{ end }} Replaces <code>lld-link</code> for the last two.</p></div>
-    <div class="card"><h4>tinygo-riscv64-uefi / tinygo-loongarch64-uefi</h4><p>TinyGo runtime shims that produce baremetal UEFI binaries for the two emerging architectures.</p></div>
-    <div class="card"><h4>go-bootloaders/grub · systemd-boot</h4><p>Parsers for legacy bootloader configs — used by the menu init to enumerate target OSes on an existing ESP.</p></div>
-    <div class="card"><h4>go-filesystems/*</h4><p>Pure-Go read-only drivers for ext4, xfs, btrfs, zfs, apfs — lets the init mount the target's root without kernel FS modules.</p></div>
-    <div class="card"><h4>guest-init</h4><p>Pure-Go first-boot agent (cloud-init for OpenBSD on OpenStack): config drive and metadata service, host keys, <code>authorized_keys</code>, and an HCL2 <code>#guest-init</code> user-data document. <a href="https://github.com/cloud-boot/guest-init/releases/tag/v0.1.0">v0.1.0</a>. <a href="https://cloud-boot.github.io/docs/main/guest-init/">Docs</a></p></div>
-    <div class="card"><h4>go-fde/* + go-crypto/*</h4><p>Full-disk-encryption (LUKS, APFS FDE) + the crypto primitives behind them, also pure-Go.</p></div>
-  </div>
-</section>
+  <section id="weft" style="padding-top:6px"><div class="wrap">
+    <div class="band">
+      <h2>Sibling project: Weft.</h2>
+      <p>cloud-boot is the boot toolchain; Weft is the cloud platform that uses it. Weft creates virtual machines, schedules them across a cluster spanning several datacentres, and points each one at a cloud-boot UKI.</p>
+      <a class="btn btn-ghost" href="https://openweft.github.io">Discover Weft →</a>
+    </div>
+  </div></section>
 
-<section id="weft">
-  <h2>Sibling : Weft</h2>
-  <p>
-    <strong>cloud-boot</strong> is the boot toolchain ;
-    <strong><a href="https://openweft.github.io">Weft</a></strong> is the cloud platform that uses it.
-    Weft creates VMs, schedules them across a multi-DC cluster, and points each one at a cloud-boot UKI —
-    the same UKI on x86_64 and arm64, the same UKI for Ubuntu and FreeBSD. The two projects share an
-    ethos (pure Go, multi-arch, no rebuild per target) and a colour palette.
-  </p>
-</section>  </div></main>
-
-  <footer><div class="wrap"><span>{{ .Site.Params.brandName }} — <a href="https://github.com/{{ .Site.Params.github }}">{{ .Site.Params.github }} on GitHub</a> · open source</span></div></footer>
+  <footer><div class="wrap"><span>© the cloud-boot authors · open source</span><span><a href="https://github.com/cloud-boot">cloud-boot on GitHub</a></span>{{ partial "kit-version.html" . }}</div></footer>
 </body>
 </html>
