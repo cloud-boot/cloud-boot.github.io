@@ -34,7 +34,7 @@ env:
   # incompatible template changes. Bump deliberately, not by
   # surprise. Keep it equal to landingkit-check.yml's hugo-version, so
   # the version CI checks is the version that deploys.
-  HUGO_VERSION: 0.172.4
+  HUGO_VERSION: 0.173.1
 
 jobs:
   build:
